@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organizer Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#f4f6f9;
+    display:flex;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:#1e3c72;
+    color:white;
+    padding:20px;
+    position:fixed;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    padding:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.sidebar ul li:hover{
+    background:#2a5298;
+    border-radius:5px;
+}
+
+/* Main */
+
+.main{
+    margin-left:250px;
+    width:100%;
+    padding:20px;
+}
+
+.topbar{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.topbar h1{
+    color:#1e3c72;
+}
+
+/* Form */
+
+.form-container{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom:30px;
+}
+
+.form-container h2{
+    margin-bottom:20px;
+    color:#1e3c72;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    background:#1e3c72;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#2a5298;
+}
+
+/* Event List */
+
+.event-list{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.event-list h2{
+    margin-bottom:20px;
+    color:#1e3c72;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+table th{
+    background:#1e3c72;
+    color:white;
+}
+
+/* Status */
+
+.pending{
+    color:orange;
+    font-weight:bold;
+}
+
+.approved{
+    color:green;
+    font-weight:bold;
+}
+
+.rejected{
+    color:red;
+    font-weight:bold;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    body{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .main{
+        margin-left:0;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <h2>ORGANIZER</h2>
+
+    <ul>
+        <li>Dashboard</li>
+        <li>Create Event</li>
+        <li>My Events</li>
+        <li>Profile</li>
+        <li>Notifications</li>
+        <li>Logout</li>
+    </ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>Organizer Dashboard</h1>
+    </div>
+
+    <!-- Create Event -->
+
+    <div class="form-container">
+
+        <h2>Create New Event</h2>
+
+        <form id="eventForm">
+
+            <input type="text" id="eventName" placeholder="Event Name" required>
+
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option>Technical</option>
+                <option>Cultural</option>
+                <option>Sports</option>
+                <option>Workshop</option>
+            </select>
+
+            <input type="date" id="eventDate" required>
+
+            <input type="time" id="eventTime" required>
+
+            <input type="text" id="venue" placeholder="Venue" required>
+
+            <textarea id="description" rows="5" placeholder="Event Description"></textarea>
+
+            <button type="submit">Create Event</button>
+
+        </form>
+
+    </div>
+
+    <!-- My Events -->
+
+    <div class="event-list">
+
+        <h2>My Events</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Venue</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="eventTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+/*
+=========================================
+SAMPLE EXISTING EVENTS IN DATABASE
+(Admin Approved Events)
+=========================================
+*/
+
+let approvedEvents = [
+
+{
+    name:"AI Workshop",
+    date:"2026-05-20",
+    time:"10:00",
+    venue:"Seminar Hall"
+},
+
+{
+    name:"Dance Competition",
+    date:"2026-05-20",
+    time:"10:00",
+    venue:"Auditorium"
+}
+
+];
+
+/*
+=========================================
+STORE ORGANIZER EVENTS
+=========================================
+*/
+
+let organizerEvents = [];
+
+/*
+=========================================
+CREATE EVENT
+=========================================
+*/
+
+document.getElementById("eventForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let eventName = document.getElementById("eventName").value;
+    let category = document.getElementById("category").value;
+    let eventDate = document.getElementById("eventDate").value;
+    let eventTime = document.getElementById("eventTime").value;
+    let venue = document.getElementById("venue").value;
+    let description = document.getElementById("description").value;
+
+    /*
+    =========================================
+    CHECK VENUE CONFLICT
+    =========================================
+    */
+
+    let conflict = approvedEvents.find(event =>
+
+        event.date === eventDate &&
+        event.time === eventTime &&
+        event.venue.toLowerCase() === venue.toLowerCase()
+
+    );
+
+    if(conflict){
+
+        alert("ERROR: Another approved event already exists at same venue and same time.");
+
+        return;
+    }
+
+    /*
+    =========================================
+    SEND NOTIFICATION TO ADMIN
+    =========================================
+    */
+
+    alert("Event request sent to Admin for approval.");
+
+    /*
+    =========================================
+    SAVE EVENT AS PENDING
+    =========================================
+    */
+
+    let newEvent = {
+
+        name:eventName,
+        category:category,
+        date:eventDate,
+        time:eventTime,
+        venue:venue,
+        description:description,
+        status:"Pending Approval"
+
+    };
+
+    organizerEvents.push(newEvent);
+
+    displayEvents();
+
+    document.getElementById("eventForm").reset();
+
+});
+
+/*
+=========================================
+DISPLAY EVENTS
+=========================================
+*/
+
+function displayEvents(){
+
+    let table = document.getElementById("eventTable");
+
+    table.innerHTML = "";
+
+    organizerEvents.forEach(event => {
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>${event.name}</td>
+
+            <td>${event.date}</td>
+
+            <td>${event.time}</td>
+
+            <td>${event.venue}</td>
+
+            <td class="pending">${event.status}</td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+/*
+=========================================
+ADMIN APPROVAL LOGIC (SIMULATION)
+=========================================
+
+In real Firebase project:
+
+1. Organizer creates event
+2. Event saved in "pendingEvents"
+3. Admin dashboard gets notification
+4. Admin checks conflicts
+5. If approved:
+      move event to approvedEvents
+      display in user page
+6. If rejected:
+      organizer gets rejection message
+
+=========================================
+*/
+
+</script>
+
+</body>
+</html>

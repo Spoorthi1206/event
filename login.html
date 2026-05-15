@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - College Event Management</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+}
+
+/* Login Container */
+
+.login-container{
+    width:400px;
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.login-container h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#1e3c72;
+}
+
+/* Input Fields */
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#1e3c72;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#2a5298;
+}
+
+.note{
+    text-align:center;
+    margin-top:15px;
+    color:#666;
+    font-size:14px;
+}
+
+/* Responsive */
+
+@media(max-width:500px){
+
+    .login-container{
+        width:90%;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h1>CampusFest Login</h1>
+
+    <!-- Login Form -->
+
+    <form id="loginForm">
+
+        <input type="email" id="email"
+        placeholder="Enter Email" required>
+
+        <input type="password" id="password"
+        placeholder="Enter Password" required>
+
+        <!-- Role Selection -->
+
+        <select id="role" required>
+
+            <option value="">Select Role</option>
+
+            <option value="admin">Admin</option>
+
+            <option value="organizer">Organizer</option>
+
+            <option value="user">User</option>
+
+        </select>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p class="note">
+        Select your role to continue
+    </p>
+
+</div>
+
+<script>
+
+/*
+=========================================
+LOGIN SYSTEM
+=========================================
+This connects:
+1. Admin Page
+2. Organizer Page
+3. User Page
+=========================================
+*/
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let email = document.getElementById("email").value;
+
+    let password = document.getElementById("password").value;
+
+    let role = document.getElementById("role").value;
+
+    /*
+    =========================================
+    SIMPLE LOGIN VALIDATION
+    =========================================
+    */
+
+    if(email === "" || password === "" || role === ""){
+
+        alert("Please fill all fields");
+
+        return;
+    }
+
+    /*
+    =========================================
+    ROLE BASED REDIRECTION
+    =========================================
+    */
+
+    if(role === "admin"){
+
+        alert("Admin Login Successful");
+
+        /*
+        Redirect to Admin Page
+        */
+
+        window.location.href = "index.html";
+
+    }
+
+    else if(role === "organizer"){
+
+        alert("Organizer Login Successful");
+
+        /*
+        Redirect to Organizer Page
+        */
+
+        window.location.href = "organiser.html";
+
+    }
+
+    else if(role === "user"){
+
+        alert("User Login Successful");
+
+        /*
+        Redirect to User Page
+        */
+
+        window.location.href = "user.html";
+
+    }
+
+});
+
+/*
+=========================================
+REAL FIREBASE LOGIN FLOW
+=========================================
+
+1. User enters email/password
+2. Firebase Authentication checks login
+3. Firebase Database stores role
+4. Based on role:
+      admin -> admin.html
+      organizer -> organizer.html
+      user -> user.html
+
+=========================================
+*/
+
+</script>
+
+</body>
+</html>

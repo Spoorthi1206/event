@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard - College Event Management</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      display:flex;
+      background:#f4f6f9;
+    }
+
+    /* Sidebar */
+
+    .sidebar{
+      width:250px;
+      height:100vh;
+      background:#1e3c72;
+      color:white;
+      position:fixed;
+      padding-top:20px;
+    }
+
+    .sidebar h2{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .sidebar ul{
+      list-style:none;
+    }
+
+    .sidebar ul li{
+      padding:15px 25px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .sidebar ul li:hover{
+      background:#2a5298;
+    }
+
+    /* Main */
+
+    .main{
+      margin-left:250px;
+      width:100%;
+      padding:20px;
+    }
+
+    .topbar{
+      background:white;
+      padding:15px 20px;
+      border-radius:10px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom:20px;
+    }
+
+    .topbar h1{
+      color:#1e3c72;
+    }
+
+    /* Cards */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      margin-bottom:30px;
+    }
+
+    .card{
+      background:white;
+      padding:25px;
+      border-radius:10px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+      text-align:center;
+    }
+
+    .card h3{
+      color:#555;
+      margin-bottom:10px;
+    }
+
+    .card p{
+      font-size:28px;
+      font-weight:bold;
+      color:#1e3c72;
+    }
+
+    /* Tables */
+
+    .section{
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      margin-bottom:30px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .section h2{
+      margin-bottom:20px;
+      color:#1e3c72;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+    }
+
+    table th, table td{
+      padding:12px;
+      border-bottom:1px solid #ddd;
+      text-align:left;
+    }
+
+    table th{
+      background:#1e3c72;
+      color:white;
+    }
+
+    button{
+      padding:8px 12px;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+      margin-right:5px;
+    }
+
+    .approve{
+      background:green;
+      color:white;
+    }
+
+    .reject{
+      background:red;
+      color:white;
+    }
+
+    .delete{
+      background:#ff9800;
+      color:white;
+    }
+
+    /* Announcement */
+
+    textarea{
+      width:100%;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:5px;
+      margin-bottom:10px;
+    }
+
+    .post-btn{
+      background:#1e3c72;
+      color:white;
+      padding:10px 20px;
+    }
+
+    /* Responsive */
+
+    @media(max-width:768px){
+
+      .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+      }
+
+      .main{
+        margin-left:0;
+      }
+
+      body{
+        flex-direction:column;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+
+  <div class="sidebar">
+    <h2>ADMIN PANEL</h2>
+
+    <ul>
+      <li>Dashboard</li>
+      <li>Manage Users</li>
+      <li>Manage Organizers</li>
+      <li>Manage Events</li>
+      <li>Event Approvals</li>
+      <li>Registrations</li>
+      <li>Reports</li>
+      <li>Announcements</li>
+      <li>Feedback</li>
+      <li>Settings</li>
+      <li>Logout</li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+
+  <div class="main">
+
+    <div class="topbar">
+      <h1>College Event Management Admin Dashboard</h1>
+    </div>
+
+    <!-- Dashboard Cards -->
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Total Events</h3>
+        <p>25</p>
+      </div>
+
+      <div class="card">
+        <h3>Total Users</h3>
+        <p>1200</p>
+      </div>
+
+      <div class="card">
+        <h3>Organizers</h3>
+        <p>35</p>
+      </div>
+
+      <div class="card">
+        <h3>Registrations</h3>
+        <p>980</p>
+      </div>
+
+    </div>
+
+    <!-- Manage Users -->
+
+    <div class="section">
+
+      <h2>Manage Users</h2>
+
+      <table>
+
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Action</th>
+        </tr>
+
+        <tr>
+          <td>Rahul</td>
+          <td>rahul@gmail.com</td>
+          <td>CSE</td>
+          <td>
+            <button class="approve">Approve</button>
+            <button class="reject">Block</button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Ananya</td>
+          <td>ananya@gmail.com</td>
+          <td>ECE</td>
+          <td>
+            <button class="approve">Approve</button>
+            <button class="reject">Block</button>
+          </td>
+        </tr>
+
+      </table>
+
+    </div>
+
+    <!-- Event Approval -->
+
+    <div class="section">
+
+      <h2>Event Approval Requests</h2>
+
+      <table>
+
+        <tr>
+          <th>Event Name</th>
+          <th>Organizer</th>
+          <th>Date</th>
+          <th>Venue</th>
+          <th>Action</th>
+        </tr>
+
+        <tr>
+          <td>Tech Fest</td>
+          <td>John</td>
+          <td>20 May 2026</td>
+          <td>Auditorium</td>
+
+          <td>
+            <button class="approve">Approve</button>
+            <button class="reject">Reject</button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Cultural Night</td>
+          <td>Priya</td>
+          <td>25 May 2026</td>
+          <td>Main Ground</td>
+
+          <td>
+            <button class="approve">Approve</button>
+            <button class="reject">Reject</button>
+          </td>
+        </tr>
+
+      </table>
+
+    </div>
+
+    <!-- Manage Events -->
+
+    <div class="section">
+
+      <h2>Manage Events</h2>
+
+      <table>
+
+        <tr>
+          <th>Event</th>
+          <th>Category</th>
+          <th>Participants</th>
+          <th>Action</th>
+        </tr>
+
+        <tr>
+          <td>Hackathon</td>
+          <td>Technical</td>
+          <td>250</td>
+
+          <td>
+            <button class="delete">Delete</button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Dance Battle</td>
+          <td>Cultural</td>
+          <td>180</td>
+
+          <td>
+            <button class="delete">Delete</button>
+          </td>
+        </tr>
+
+      </table>
+
+    </div>
+
+    <!-- Registrations -->
+
+    <div class="section">
+
+      <h2>Registration Monitoring</h2>
+
+      <table>
+
+        <tr>
+          <th>Event</th>
+          <th>Registrations</th>
+          <th>Status</th>
+        </tr>
+
+        <tr>
+          <td>AI Workshop</td>
+          <td>320</td>
+          <td>Open</td>
+        </tr>
+
+        <tr>
+          <td>Sports Meet</td>
+          <td>450</td>
+          <td>Closed</td>
+        </tr>
+
+      </table>
+
+    </div>
+
+    <!-- Announcements -->
+
+    <div class="section">
+
+      <h2>Post Announcement</h2>
+
+      <textarea rows="5" placeholder="Write announcement here..."></textarea>
+
+      <button class="post-btn">Post Announcement</button>
+
+    </div>
+
+    <!-- Feedback -->
+
+    <div class="section">
+
+      <h2>User Feedback</h2>
+
+      <table>
+
+        <tr>
+          <th>User</th>
+          <th>Feedback</th>
+        </tr>
+
+        <tr>
+          <td>Arjun</td>
+          <td>Website is very easy to use.</td>
+        </tr>
+
+        <tr>
+          <td>Sneha</td>
+          <td>Please add certificate download feature.</td>
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
